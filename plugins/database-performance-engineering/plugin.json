@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "database-performance-engineering",
+  "version": "1.0.0",
+  "description": "按项目需求、具体接口与实际负载诊断数据库性能，复用通用方法并按产品和版本查证，默认在对话中展示结论。",
+  "author": {
+    "name": "HikerM",
+    "url": "https://github.com/HikerM"
+  },
+  "repository": "https://github.com/HikerM/Skills",
+  "homepage": "https://github.com/HikerM/Skills/tree/main/plugins/database-performance-engineering",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "数据库性能工程",
+        "shortDescription": "按项目需求与具体接口诊断 SQL、索引和事务，适配多种数据库及版本",
+        "longDescription": "从项目阶段、业务正确性、实际查询工作量与等待证据出发，处理慢 SQL、重复查询、索引、事务、锁和性能回归。已整理十类数据库参考入口；调用时对未知产品、版本或机制主动核对官方手册。优先完成最小修复与可比验证，默认在对话中展示结果，不预设分库或大规模架构。",
+        "developerName": "HikerM",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "请使用 $database-performance-engineering，根据当前项目阶段、需求和具体接口检查数据库性能，优先处理查询数量、索引和事务问题；遇到未知数据库或版本差异时核对官方手册，直接在对话中展示结论。"
+        ]
+      }
+    }
+  }
+}

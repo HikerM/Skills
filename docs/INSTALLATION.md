@@ -1,6 +1,11 @@
 # 安装与使用
 
-核对日期：2026-11-27。当前插件：项目架构规范生成器，插件版本 1.0.0，规则源 v2.2。
+核对日期：2026-11-27。
+
+| 中文名称 | 插件标识与版本 | 调用策略 |
+|---|---|---|
+| 项目架构规范生成器 | `generate-project-rules` 1.0.0；规则源 v2.2 | 仅明确调用；生成项目规则文档 |
+| 数据库性能工程 | `database-performance-engineering` 1.0.0 | 允许相关任务按需调用，也支持明确调用；默认对话展示 |
 
 ## 1. 选择安装方式
 
@@ -22,13 +27,23 @@ codex plugin add generate-project-rules@hiker-skills
 
 第一步登记仓库来源，第二步安装该插件。也可在支持的插件界面选择“Hiker 技能与插件”来源，再安装“项目架构规范生成器”。来源清单将该插件标为 AVAILABLE，不要求把未来所有资源一并安装。
 
-本插件只含技能和文档，没有 MCP 连接、账号认证、安装钩子或业务运行依赖。来源清单的 authentication 元数据不会为本插件新增登录流程。
+安装“数据库性能工程”时，登记同一来源后执行：
+
+```bash
+codex plugin add database-performance-engineering@hiker-skills
+```
+
+如果之前已经登记来源，先按第 7 节刷新目录。两个插件独立安装，按当前需要选择。
+
+两个插件均没有 MCP 连接、账号认证或安装钩子。来源清单的 authentication 元数据不会为它们新增登录流程。数据库性能工程的离线轨迹分析脚本是可选工具，仅运行该脚本时需要 Python 3 标准库环境，不要求安装数据库驱动或额外服务。
 
 安装后检查插件和技能是否可见，刷新选择界面或在新会话中调用。Windows 原生与 WSL 是不同执行环境，应在实际使用 Codex 的环境操作；不要将另一个环境中的安装当成本环境已完成。
 
 如果本机不识别相关命令，先查看 codex plugin --help 并核对当前客户端版本，或采用下方独立 Skill 方式。不以更改审批、沙箱或全局用户规则解决安装问题。
 
 ## 3. 让 Codex 代为安装插件
+
+项目架构规范生成器：
 
 ```text
 请从 https://github.com/HikerM/Skills 安装“项目架构规范生成器”插件。
@@ -39,15 +54,33 @@ codex plugin add generate-project-rules@hiker-skills
 完成后用中文报告实际安装结果；没有观察到界面时，不声称界面验证通过。
 ```
 
-## 4. 独立安装 Skill
-
-从仓库取得以下完整目录：
+数据库性能工程：
 
 ```text
-plugins/generate-project-rules/skills/generate-project-rules/
+请从 https://github.com/HikerM/Skills 安装“数据库性能工程”。
+先读取仓库 docs/INSTALLATION.md，核对当前 Codex 版本与实际运行环境。
+支持插件安装时，安装 database-performance-engineering@hiker-skills；
+否则从 plugins/database-performance-engineering/skills/database-performance-engineering
+取得完整 Skill，安装到当前环境的用户级技能目录。
+保留中文显示名“数据库性能工程”和 allow_implicit_invocation: true。
+只选一种安装方式；若已存在同名技能，先比较并保留本地定制。
+安装后核对文件完整性、技能发现结果和中文展示元数据；
+用一次只读调用确认基本行为，不连接数据库、不修改业务项目。
+用中文说明实际完成情况，不把文件复制成功当作界面已经验证。
 ```
 
-复制完整目录，而非只复制 SKILL.md。当前官方用户级位置为运行用户的 `~/.agents/skills/generate-project-rules/`；Windows 原生通常对应 `%USERPROFILE%\.agents\skills\generate-project-rules\`，由实际客户端确认主目录。仅供一个项目使用时，可放到该项目的 `.agents/skills/generate-project-rules/`。
+## 4. 独立安装 Skill
+
+从仓库选择所需的完整目录：
+
+| 技能 | 仓库内源目录 |
+|---|---|
+| 项目架构规范生成器 | `plugins/generate-project-rules/skills/generate-project-rules/` |
+| 数据库性能工程 | `plugins/database-performance-engineering/skills/database-performance-engineering/` |
+
+复制完整目录，而非只复制 SKILL.md；保留 agents、references、assets 及实际存在的 scripts。以数据库性能工程为例，当前官方用户级位置为运行用户的 `~/.agents/skills/database-performance-engineering/`；Windows 原生通常对应 `%USERPROFILE%\.agents\skills\database-performance-engineering\`，由实际客户端确认主目录。WSL 安装在实际运行 Codex 的 Linux 用户环境。仅供一个项目使用时，可放到该项目的 `.agents/skills/database-performance-engineering/`。
+
+新安装默认使用当前官方目录。旧客户端若使用其他发现路径，先核对其实际版本与发现结果，不同时向多个目录复制同名技能。
 
 可直接交给本地 Codex：
 
@@ -67,13 +100,21 @@ $generate-project-rules 请根据当前项目的需求、架构、实际代码�
 
 半成品项目可补充“区分当前事实、目标、差距与未验证事项”；只读审阅时明确说“只读审阅，不写文件”。
 
-技能的 display_name、描述、默认提示、正文和模板均为中文。内部标识 generate-project-rules 以及 SKILL.md、AGENTS.md 等机器识别名称保持原拼写；部分客户端或诊断信息可能仍显示它们。
+数据库性能工程示例：
+
+```text
+$database-performance-engineering 根据当前项目需求与下单接口分析数据库性能。先识别产品、版本和兼容模式，检查查询次数、访问路径、事务与锁等待；陌生机制主动查对应官方手册。默认直接在对话中显示结论和验证，不额外生成报告。
+```
+
+技能的 display_name、描述、默认提示和正文均为中文；数据库性能工程的插件展示名及 Skill 展示名均为“数据库性能工程”。内部标识、`$database-performance-engineering`、SKILL.md 等机器识别名称保持原拼写；部分客户端或诊断信息仍可能显示它们。中文配置已提供，但具体界面显示需在目标客户端观察确认。
 
 ## 6. 生成之后
 
 生成器至少形成有效项目指令入口与项目规则正文，可复用已有文档。日常开发根据项目自身文件继续，不依赖原插件安装路径或持续调用生成器。
 
 本次只生成文档的范围不应变成项目以后禁止修改业务代码的永久规定。安装或更新插件也不会自动修订业务项目已保存的规则；需要重新适配时再明确调用。
+
+数据库性能工程按任务持续可用：设计阶段给方案取舍，开发阶段给代码或 SQL 审查与必要修改，排障阶段给证据、因果判断和验证。它不在安装时生成规则文档、自动连接数据库或启动后台任务。陌生产品/版本需要核对官方手册时，由当前 Codex 使用可用浏览能力；离线环境可使用已有资料，并明确尚未核实的部分。
 
 ## 7. 更新来源
 

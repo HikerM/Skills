@@ -7,8 +7,9 @@
 | 资源 | 形式与版本 | 用途 | 调用方式 |
 |---|---|---|---|
 | [项目架构规范生成器](plugins/generate-project-rules/README.md) | 插件 `1.0.0`；规则源 `v2.2` | 根据项目需求、架构与代码适配中文开发规则，关注链路、职责、输入输出、路由、中间件和权限 | 手动调用 `$generate-project-rules` |
+| [数据库性能工程](plugins/database-performance-engineering/README.md) | 插件 `1.0.0` | 按项目阶段、具体接口与真实负载分析查询、索引、事务和等待；未知产品或版本主动核对官方手册 | `$database-performance-engineering`，也允许在相关任务中按需调用 |
 
-该插件内含一个完整 Skill、39 个规则专题和两个项目模板。插件版本表示分发包演进，规则源版本表示工程条款依据，两者分别记录。
+项目架构规范生成器内含一个完整 Skill、39 个规则专题和两个项目模板。数据库性能工程内含一个完整 Skill、通用诊断流程、10 类数据库参考入口及可选离线轨迹分析工具。插件版本表示分发包演进，来源资料与文档核对范围分别记录。
 
 ## 安装
 
@@ -21,6 +22,14 @@ codex plugin add generate-project-rules@hiker-skills
 
 第一条添加“**Hiker 技能与插件**”来源，第二条安装“**项目架构规范生成器**”。安装后刷新技能列表或在新会话中选择技能，再按需调用。
 
+如需安装“**数据库性能工程**”，添加来源后执行：
+
+```bash
+codex plugin add database-performance-engineering@hiker-skills
+```
+
+已经添加过本来源时，可先执行 `codex plugin marketplace upgrade hiker-skills` 刷新目录，再安装所需插件。按需选择资源，无需全部安装。
+
 命令依据 [OpenAI 插件说明](https://developers.openai.com/plugins/build/plugins) 与 [CLI 命令参考](https://learn.chatgpt.com/docs/developer-commands)，核对日期为 2026-11-27。当前 IDE 扩展不提供同等插件安装入口；可按[安装与使用说明](docs/INSTALLATION.md)采用独立 Skill 路径。旧客户端缺少插件命令时也可使用该路径。
 
 ## 使用示例
@@ -31,6 +40,14 @@ $generate-project-rules 请根据当前项目的需求、架构、实际代码�
 
 生成器交付项目自身的规则后结束。普通开发按项目文件继续，不需要持续运行生成器。该 Skill 设置了 `allow_implicit_invocation: false`，明确调用时才使用。
 
+数据库性能工程可在项目设计、开发审查、上线验证、排障和增长阶段使用，例如：
+
+```text
+$database-performance-engineering 检查当前项目的下单接口。先识别数据库产品与版本，检查查询次数、必要索引、事务边界和等待；按现有规模处理，结果直接在对话中展示。
+```
+
+该 Skill 保留 `allow_implicit_invocation: true`，相关任务中可按需使用，也可以明确调用；安装不会自动运行数据库查询或后台巡检。默认输出结论、依据、行动和验证，不自动生成独立报告。手册提供机制，项目证据决定瓶颈，不把多数据库适配理解为给项目引入多库。
+
 中文显示名称、简介、默认提示、正文和模板均已设置；技术标识及机器字段保留正确英文拼写。不同客户端可能仍显示内部名称，实际界面以安装目标为准。
 
 ## 目录与文档
@@ -38,7 +55,8 @@ $generate-project-rules 请根据当前项目的需求、架构、实际代码�
 | 位置 | 作用 |
 |---|---|
 | [.agents/plugins/marketplace.json](.agents/plugins/marketplace.json) | 仓库插件来源清单；新增插件时追加条目 |
-| [plugins/generate-project-rules](plugins/generate-project-rules/README.md) | 当前插件的完整源目录 |
+| [plugins/generate-project-rules](plugins/generate-project-rules/README.md) | 项目架构规范生成器的完整源目录 |
+| [plugins/database-performance-engineering](plugins/database-performance-engineering/README.md) | 数据库性能工程的完整源目录 |
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | 插件安装、独立 Skill 安装、中文调用及更新 |
 | [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | 后续收录 Skill/插件、单一源目录和版本维护约定 |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | 当前验证记录、来源及未验证范围 |

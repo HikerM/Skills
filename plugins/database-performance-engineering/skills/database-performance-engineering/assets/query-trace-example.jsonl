@@ -1,0 +1,12 @@
+{"type":"request","request_id":"demo-repeated","operation":"POST /attempts/{attempt_id}/submit","elapsed_ms":30}
+{"type":"query","request_id":"demo-repeated","fingerprint":"demo:attempt-by-id","duration_ms":2,"rows_examined":1,"rows_returned":1}
+{"type":"query","request_id":"demo-repeated","fingerprint":"demo:question-by-id","duration_ms":3,"rows_examined":1,"rows_returned":1}
+{"type":"query","request_id":"demo-repeated","fingerprint":"demo:question-by-id","duration_ms":3,"rows_examined":1,"rows_returned":1}
+{"type":"query","request_id":"demo-repeated","fingerprint":"demo:question-by-id","duration_ms":3,"rows_examined":1,"rows_returned":1}
+{"type":"request","request_id":"demo-batch","operation":"POST /attempts/{attempt_id}/submit","elapsed_ms":30}
+{"type":"query","request_id":"demo-batch","fingerprint":"demo:attempt-by-id","duration_ms":2,"rows_examined":1,"rows_returned":1}
+{"type":"query","request_id":"demo-batch","fingerprint":"demo:questions-by-set","duration_ms":9,"rows_examined":3,"rows_returned":3}
+{"type":"query","request_id":"demo-parallel","fingerprint":"demo:report-summary","duration_ms":6}
+{"type":"request","request_id":"demo-parallel","operation":"GET /reports/{report_id}","elapsed_ms":10}
+{"type":"query","request_id":"demo-parallel","fingerprint":"demo:report-progress","duration_ms":7}
+{"type":"query","request_id":"demo-missing-request","operation":"GET /reports/{report_id}","fingerprint":"demo:report-summary","duration_ms":5}

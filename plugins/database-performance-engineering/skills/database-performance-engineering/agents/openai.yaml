@@ -1,0 +1,8 @@
+interface:
+  display_name: "数据库性能工程"
+  short_description: "按项目需求与具体接口诊断 SQL、索引和事务，适配多种数据库及版本"
+  default_prompt: "使用 $database-performance-engineering 根据当前项目需求和接口检查数据库性能，优先修复查询数量、索引和事务问题，不预设大规模架构。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true
