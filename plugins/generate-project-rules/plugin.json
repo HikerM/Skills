@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "generate-project-rules",
+  "version": "1.0.0",
+  "description": "手动适配项目架构与开发规则，生成中文项目文档，兼顾业务链路、职责边界与可读性。",
+  "author": {
+    "name": "HikerM",
+    "url": "https://github.com/HikerM"
+  },
+  "repository": "https://github.com/HikerM/Skills",
+  "homepage": "https://github.com/HikerM/Skills/tree/main/plugins/generate-project-rules",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "项目架构规范生成器",
+        "shortDescription": "手动生成项目架构、业务链路与开发规则，兼顾可读性和合理拆分",
+        "longDescription": "依据需求、既有架构和实际代码适配中文项目规则。覆盖职责与依赖、输入输出、路由与中间件、权限、状态和一致性；支持新项目、半成品、单体、多服务及实际采用的在线或离线形态。生成后由项目正常维护。",
+        "developerName": "HikerM",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "请使用 $generate-project-rules，为当前项目生成中文架构与开发规则，并合并有效的 AGENTS.md；本次只处理规则文档。"
+        ]
+      }
+    }
+  }
+}

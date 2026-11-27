@@ -1,0 +1,7 @@
+interface:
+  display_name: "项目架构规范生成器"
+  short_description: "手动生成项目架构、业务链路与开发规则，兼顾可读性和合理拆分"
+  default_prompt: "请使用 $generate-project-rules，根据当前项目的需求、架构与实际代码，生成中文项目规则并合并有效的 AGENTS.md；仅处理规则文档。"
+
+policy:
+  allow_implicit_invocation: false

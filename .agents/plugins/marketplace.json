@@ -1,0 +1,20 @@
+{
+  "name": "hiker-skills",
+  "interface": {
+    "displayName": "Hiker 技能与插件"
+  },
+  "plugins": [
+    {
+      "name": "generate-project-rules",
+      "source": {
+        "source": "local",
+        "path": "./plugins/generate-project-rules"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
