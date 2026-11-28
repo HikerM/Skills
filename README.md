@@ -8,8 +8,9 @@
 |---|---|---|---|
 | [项目架构规范生成器](plugins/generate-project-rules/README.md) | 插件 `1.0.0`；规则源 `v2.2` | 根据项目需求、架构与代码适配中文开发规则，关注链路、职责、输入输出、路由、中间件和权限 | 手动调用 `$generate-project-rules` |
 | [数据库性能工程](plugins/database-performance-engineering/README.md) | 插件 `1.0.0` | 按项目阶段、具体接口与真实负载分析查询、索引、事务和等待；未知产品或版本主动核对官方手册 | `$database-performance-engineering`，也允许在相关任务中按需调用 |
+| [业务功能与接口工程](plugins/business-contract-engineering/README.md) | 插件 `1.0.0` | 将业务目标落实为调用契约、查询与关系行为、可观察结果和验收；按项目与任务阶段适配 | `$business-contract-engineering`，也允许在相关任务中按需调用 |
 
-项目架构规范生成器内含一个完整 Skill、39 个规则专题和两个项目模板。数据库性能工程内含一个完整 Skill、通用诊断流程、10 类数据库参考入口及可选离线轨迹分析工具。插件版本表示分发包演进，来源资料与文档核对范围分别记录。
+项目架构规范生成器内含一个完整 Skill、39 个规则专题和两个项目模板。数据库性能工程内含一个完整 Skill、通用诊断流程、10 类数据库参考入口及可选离线轨迹分析工具。业务功能与接口工程内含一个完整 Skill 和六份按需参考，支持设计、开发与开发后审阅。插件版本表示分发包演进，来源资料与文档核对范围分别记录。
 
 ## 安装
 
@@ -26,6 +27,12 @@ codex plugin add generate-project-rules@hiker-skills
 
 ```bash
 codex plugin add database-performance-engineering@hiker-skills
+```
+
+如需安装“**业务功能与接口工程**”：
+
+```bash
+codex plugin add business-contract-engineering@hiker-skills
 ```
 
 已经添加过本来源时，可先执行 `codex plugin marketplace upgrade hiker-skills` 刷新目录，再安装所需插件。按需选择资源，无需全部安装。
@@ -48,6 +55,14 @@ $database-performance-engineering 检查当前项目的下单接口。先识别�
 
 该 Skill 保留 `allow_implicit_invocation: true`，相关任务中可按需使用，也可以明确调用；安装不会自动运行数据库查询或后台巡检。默认输出结论、依据、行动和验证，不自动生成独立报告。手册提供机制，项目证据决定瓶颈，不把多数据库适配理解为给项目引入多库。
 
+业务功能与接口工程可以独立使用，也可以按需配合另外两套。阶段决定分析重点，当前任务决定设计、只读审阅、实施或验收范围。例如：
+
+```text
+$business-contract-engineering 审阅当前模块的查询与关联修改。先核对调用方、既有契约和业务样例，判断接口是否足以支持使用，检查分页、统计、关系和完成语义。本次只读审阅，结果在对话中展示。
+```
+
+它不预设接口数量、协议、分页方式或数据库，不要求三套技能每次完整运行。性能方案改变业务语义时回到对应决定；普通开发继续读取项目自身规则，不隐式重新调用架构生成器。
+
 中文显示名称、简介、默认提示、正文和模板均已设置；技术标识及机器字段保留正确英文拼写。不同客户端可能仍显示内部名称，实际界面以安装目标为准。
 
 ## 目录与文档
@@ -57,6 +72,7 @@ $database-performance-engineering 检查当前项目的下单接口。先识别�
 | [.agents/plugins/marketplace.json](.agents/plugins/marketplace.json) | 仓库插件来源清单；新增插件时追加条目 |
 | [plugins/generate-project-rules](plugins/generate-project-rules/README.md) | 项目架构规范生成器的完整源目录 |
 | [plugins/database-performance-engineering](plugins/database-performance-engineering/README.md) | 数据库性能工程的完整源目录 |
+| [plugins/business-contract-engineering](plugins/business-contract-engineering/README.md) | 业务功能与接口工程的完整源目录 |
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | 插件安装、独立 Skill 安装、中文调用及更新 |
 | [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | 后续收录 Skill/插件、单一源目录和版本维护约定 |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | 当前验证记录、来源及未验证范围 |

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "business-contract-engineering",
+  "version": "1.0.0",
+  "description": "按项目需求贯通业务目标、调用契约、数据关系和功能验收，支持设计、开发与审阅，按需协作后端规则和数据库性能。",
+  "author": {
+    "name": "HikerM",
+    "url": "https://github.com/HikerM"
+  },
+  "repository": "https://github.com/HikerM/Skills",
+  "homepage": "https://github.com/HikerM/Skills/tree/main/plugins/business-contract-engineering",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "业务功能与接口工程",
+        "shortDescription": "按项目需求贯通业务场景、接口调用、数据关系与功能验收",
+        "longDescription": "从当前业务目标、调用方、既有契约和实际实现出发，明确查询条件、结果粒度、分页统计、关联与状态变化、完成语义及验收证据。支持架构、开发和开发后接入，按任务选择设计、只读审阅、实施或验收；具体技术和业务政策由项目确定。与项目架构规范生成器、数据库性能工程可独立或按需协作，默认对话交付，不生成重复文档或固定设施。",
+        "developerName": "HikerM",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "请使用 $business-contract-engineering，依据当前项目需求、已有契约与实现，明确本次功能的调用方式、数据关系、业务结果和验收；按任务阶段与授权推进，结果直接在对话中展示。"
+        ]
+      }
+    }
+  }
+}
