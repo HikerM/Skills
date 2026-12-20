@@ -1,12 +1,13 @@
 # 安装与使用
 
-更新日期：2026-11-28。新增业务功能与接口工程；本轮再次核对插件安装与来源刷新命令帮助，既有客户端支持说明保留其来源日期。
+2026-12-20 补充前端交互与性能工程的安装入口。既有客户端支持与命令验证沿用各自记录日期。
 
 | 中文名称 | 插件标识与版本 | 调用策略 |
 |---|---|---|
 | 项目架构规范生成器 | `generate-project-rules` 1.0.0；规则源 v2.2 | 仅明确调用；生成项目规则文档 |
 | 数据库性能工程 | `database-performance-engineering` 1.0.0 | 允许相关任务按需调用，也支持明确调用；默认对话展示 |
 | 业务功能与接口工程 | `business-contract-engineering` 1.0.0 | 允许相关任务按需调用，也支持明确调用；按当前任务设计、审阅、实施或验收 |
+| 前端交互与性能工程 | `frontend-experience-engineering` 1.0.0 | 可明确调用或按任务使用，离线分析可选 |
 
 ## 1. 选择安装方式
 
@@ -38,6 +39,12 @@ codex plugin add database-performance-engineering@hiker-skills
 
 ```bash
 codex plugin add business-contract-engineering@hiker-skills
+```
+
+前端交互与性能工程沿用同一来源，离线 HAR 工具仅在主动运行时使用 Python 3 标准库。
+
+```bash
+codex plugin add frontend-experience-engineering@hiker-skills
 ```
 
 如果之前已经登记来源，先按第 7 节刷新目录。各插件独立安装，按当前需要选择。
@@ -87,8 +94,14 @@ codex plugin add business-contract-engineering@hiker-skills
 保留中文显示名、六份 references、agents/openai.yaml 和 allow_implicit_invocation: true。
 只选择一种安装方式；已有同名技能时先比较并保留本地定制。
 安装后核对文件完整性和发现结果，用一个只读设计任务检查基本行为；
-本次不修改业务项目、不运行真实业务写入，也不自动安装或调用另外两套技能。
+本次不修改业务项目、不运行真实业务写入，也不自动安装或调用其他技能。
 用中文报告实际安装与验证情况，未观察到界面时不宣称界面已验证。
+```
+
+前端交互与性能工程可这样请求安装。
+
+```text
+请从 HikerM/Skills 安装前端交互与性能工程，按客户端支持选择插件或完整技能目录。保留中文显示和按需调用，不读取我的浏览器数据。
 ```
 
 ## 4. 独立安装 Skill
@@ -100,6 +113,7 @@ codex plugin add business-contract-engineering@hiker-skills
 | 项目架构规范生成器 | `plugins/generate-project-rules/skills/generate-project-rules/` |
 | 数据库性能工程 | `plugins/database-performance-engineering/skills/database-performance-engineering/` |
 | 业务功能与接口工程 | `plugins/business-contract-engineering/skills/business-contract-engineering/` |
+| 前端交互与性能工程 | `plugins/frontend-experience-engineering/skills/frontend-experience-engineering/` |
 
 复制完整目录，而非只复制 SKILL.md；保留 agents、references、assets 及实际存在的 scripts。以数据库性能工程为例，当前官方用户级位置为运行用户的 `~/.agents/skills/database-performance-engineering/`；Windows 原生通常对应 `%USERPROFILE%\.agents\skills\database-performance-engineering\`，由实际客户端确认主目录。WSL 安装在实际运行 Codex 的 Linux 用户环境。仅供一个项目使用时，可放到该项目的 `.agents/skills/database-performance-engineering/`。
 
@@ -139,6 +153,12 @@ $business-contract-engineering 根据当前项目需求与已有实现，检查�
 
 技能的 display_name、描述、默认提示和正文均为中文；数据库性能工程的插件展示名及 Skill 展示名均为“数据库性能工程”。内部标识、`$database-performance-engineering`、SKILL.md 等机器识别名称保持原拼写；部分客户端或诊断信息仍可能显示它们。中文配置已提供，但具体界面显示需在目标客户端观察确认。
 
+前端交互与性能工程示例
+
+```text
+$frontend-experience-engineering 只读审阅本次聊天改动，核对连接续期时是否失焦，插入历史时能否保持阅读位置。
+```
+
 ## 6. 生成之后
 
 生成器至少形成有效项目指令入口与项目规则正文，可复用已有文档。日常开发根据项目自身文件继续，不依赖原插件安装路径或持续调用生成器。
@@ -147,7 +167,7 @@ $business-contract-engineering 根据当前项目需求与已有实现，检查�
 
 数据库性能工程按任务持续可用：设计阶段给方案取舍，开发阶段给代码或 SQL 审查与必要修改，排障阶段给证据、因果判断和验证。它不在安装时生成规则文档、自动连接数据库或启动后台任务。陌生产品/版本需要核对官方手册时，由当前 Codex 使用可用浏览能力；离线环境可使用已有资料，并明确尚未核实的部分。
 
-业务功能与接口工程在架构、开发及开发后均可接入。它依据当前项目形成明确的功能约定，默认复用已有资料；不在安装时生成业务文档、连接数据库或启动后台任务。它与另外两套可独立使用，项目所需规则和契约应保存在项目可取得的位置，不依赖个人技能安装目录。
+业务功能与接口工程在架构、开发及开发后均可接入。它依据当前项目形成明确的功能约定，默认复用已有资料；不在安装时生成业务文档、连接数据库或启动后台任务。它与其他技能可独立使用，项目所需规则和契约应保存在项目可取得的位置，不依赖个人技能安装目录。
 
 ## 7. 更新来源
 

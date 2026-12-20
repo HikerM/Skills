@@ -1,0 +1,7 @@
+interface:
+  display_name: "前端交互与性能工程"
+  short_description: "按用户动作贯通交互、生命周期、资源加载、性能诊断与真实验收"
+  default_prompt: "请使用 $frontend-experience-engineering，依据当前项目和用户操作，分清哪些界面应保留、哪些数据需要更新。按本次需求设计、审阅、实现或验证，结合实际证据说明结果和未验证范围。"
+
+policy:
+  allow_implicit_invocation: true
